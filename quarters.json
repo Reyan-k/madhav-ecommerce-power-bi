@@ -1,0 +1,106 @@
+{
+  "Madhya Pradesh": [
+    {
+      "sales": 25563,
+      "profit": 3420,
+      "units": 327,
+      "orders": 24
+    },
+    {
+      "sales": 18138,
+      "profit": -1198,
+      "units": 293,
+      "orders": 21
+    },
+    {
+      "sales": 22659,
+      "profit": 589,
+      "units": 320,
+      "orders": 21
+    },
+    {
+      "sales": 21103,
+      "profit": 4571,
+      "units": 287,
+      "orders": 27
+    }
+  ],
+  "Maharashtra": [
+    {
+      "sales": 32207,
+      "profit": 5181,
+      "units": 306,
+      "orders": 26
+    },
+    {
+      "sales": 21319,
+      "profit": 784,
+      "units": 245,
+      "orders": 19
+    },
+    {
+      "sales": 17541,
+      "profit": -1389,
+      "units": 201,
+      "orders": 21
+    },
+    {
+      "sales": 31431,
+      "profit": 2387,
+      "units": 339,
+      "orders": 28
+    }
+  ],
+  "Other states": [
+    {
+      "sales": 103518,
+      "profit": 17341,
+      "units": 1375,
+      "orders": 123
+    },
+    {
+      "sales": 47624,
+      "profit": 1296,
+      "units": 643,
+      "orders": 65
+    },
+    {
+      "sales": 31541,
+      "profit": -669,
+      "units": 496,
+      "orders": 50
+    },
+    {
+      "sales": 65127,
+      "profit": 4650,
+      "units": 783,
+      "orders": 75
+    }
+  ],
+  "All states": [
+    {
+      "sales": 161288,
+      "profit": 25942,
+      "units": 2008,
+      "orders": 173
+    },
+    {
+      "sales": 87081,
+      "profit": 882,
+      "units": 1181,
+      "orders": 105
+    },
+    {
+      "sales": 71741,
+      "profit": -1469,
+      "units": 1017,
+      "orders": 92
+    },
+    {
+      "sales": 117661,
+      "profit": 11608,
+      "units": 1409,
+      "orders": 130
+    }
+  ]
+}

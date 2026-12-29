@@ -1,0 +1,29 @@
+// Power BI Desktop. Create each measure separately in Details.
+// Orders[Order ID] (1) filters Details[Order ID] (*) through an active relationship.
+
+Total Sales = SUM(Details[Amount])
+
+Total Profit = SUM(Details[Profit])
+
+Units = SUM(Details[Quantity])
+
+Order Count = DISTINCTCOUNT(Details[Order ID])
+
+Avg Order Value = DIVIDE([Total Sales], [Order Count])
+
+Profit Margin = DIVIDE([Total Profit], [Total Sales])
+
+// Calculated columns in Orders. Order Date must have type Date.
+Quarter = "Q" & QUARTER(Orders[Order Date])
+
+Month Name = FORMAT(Orders[Order Date], "MMM")
+
+Month No = MONTH(Orders[Order Date])
+
+Region Group =
+    SWITCH(
+        Orders[State],
+        "Maharashtra", "Maharashtra",
+        "Madhya Pradesh", "Madhya Pradesh",
+        "Other states"
+    )

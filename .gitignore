@@ -1,0 +1,16 @@
+# Private records, source workbooks and recordings stay local.
+*.pbix
+*.pbit
+*.csv
+*.xls*
+*.mp4
+*.mov
+*.webm
+*.zip
+*.rar
+*.env
+.env*
+private/
+raw/
+__pycache__/
+.DS_Store

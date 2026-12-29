@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madhav Store · Sales and profit</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f4;color:#162c35;font:16px/1.5 system-ui,sans-serif;max-width:1090px;margin:auto;padding:4vw}
+h1{font-size:clamp(32px,5vw,55px);letter-spacing:-.045em;line-height:1.1;margin:14px 0}
+small{color:#096558;font-weight:700;letter-spacing:.13em}p{color:#46606b}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+select,button{font:inherit;padding:9px 14px;border:1px solid #b9cac7;border-radius:8px;background:white;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#133544;color:white}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#375765;color:#c3d9dc;margin:25px 0;border-radius:14px;overflow:hidden}
+#cards div{background:#102f3e;padding:20px}strong{display:block;color:white;font-size:clamp(22px,3vw,34px);font-weight:600}
+article{background:white;border:1px solid #d6dfdc;border-radius:14px;padding:22px}
+h2{margin:0 0 10px}table{width:100%;border-collapse:collapse}th,td{padding:14px 5px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid #e1e8e7}
+th:first-child{text-align:left}tr.selected{background:#e2f6ed}.loss{color:#b03829}
+.track{height:18px;position:relative;background:linear-gradient(to right,transparent 19.8%,#9db1b4 19.8% 20.2%,transparent 20.2%)}
+.track i{position:absolute;top:3px;height:12px;border-radius:2px;background:#0b8873}
+@media(max-width:650px){#cards{grid-template-columns:repeat(2,1fr)}#cards div,article{padding:12px}table{font-size:14px}button{padding:8px}th:last-child,td:last-child{display:none}}
+</style>
+<small>2018 &nbsp; / &nbsp; MADHAV STORE</small>
+<h1>Sales and profitability</h1>
+<p>Choose a region and a quarter. The table keeps all four quarters in view for comparison.</p>
+<header>
+<select aria-label="Region" id="region"><option>All states</option><option>Maharashtra</option><option>Madhya Pradesh</option><option>Other states</option></select>
+<section id="period" aria-label="Period"><button>Full year</button><button>Q1</button><button>Q2</button><button>Q3</button><button>Q4</button></section>
+</header>
+<div id="cards" aria-live="polite"></div>
+<article><h2 id="heading">Quarterly results</h2>
+<table><thead><tr><th>Period</th><th>Sales</th><th>Profit</th><th>Margin</th><th style="width:35%">Profit relative to zero</th></tr></thead><tbody></tbody></table>
+<p id="note"></p></article>
+<p>Other states combines the remaining 17 states. Figures use the sample’s original monetary units. This offline viewer uses only grouped results.</p>
+<script type="application/json" id="data">{
+  "Madhya Pradesh": [
+    {
+      "sales": 25563,
+      "profit": 3420,
+      "units": 327,
+      "orders": 24
+    },
+    {
+      "sales": 18138,
+      "profit": -1198,
+      "units": 293,
+      "orders": 21
+    },
+    {
+      "sales": 22659,
+      "profit": 589,
+      "units": 320,
+      "orders": 21
+    },
+    {
+      "sales": 21103,
+      "profit": 4571,
+      "units": 287,
+      "orders": 27
+    }
+  ],
+  "Maharashtra": [
+    {
+      "sales": 32207,
+      "profit": 5181,
+      "units": 306,
+      "orders": 26
+    },
+    {
+      "sales": 21319,
+      "profit": 784,
+      "units": 245,
+      "orders": 19
+    },
+    {
+      "sales": 17541,
+      "profit": -1389,
+      "units": 201,
+      "orders": 21
+    },
+    {
+      "sales": 31431,
+      "profit": 2387,
+      "units": 339,
+      "orders": 28
+    }
+  ],
+  "Other states": [
+    {
+      "sales": 103518,
+      "profit": 17341,
+      "units": 1375,
+      "orders": 123
+    },
+    {
+      "sales": 47624,
+      "profit": 1296,
+      "units": 643,
+      "orders": 65
+    },
+    {
+      "sales": 31541,
+      "profit": -669,
+      "units": 496,
+      "orders": 50
+    },
+    {
+      "sales": 65127,
+      "profit": 4650,
+      "units": 783,
+      "orders": 75
+    }
+  ],
+  "All states": [
+    {
+      "sales": 161288,
+      "profit": 25942,
+      "units": 2008,
+      "orders": 173
+    },
+    {
+      "sales": 87081,
+      "profit": 882,
+      "units": 1181,
+      "orders": 105
+    },
+    {
+      "sales": 71741,
+      "profit": -1469,
+      "units": 1017,
+      "orders": 92
+    },
+    {
+      "sales": 117661,
+      "profit": 11608,
+      "units": 1409,
+      "orders": 130
+    }
+  ]
+}</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent);
+const region=document.getElementById('region'), buttons=[...document.querySelectorAll('button')];
+const fmt=n=>n.toLocaleString('en-US'), pct=r=>(100*r.profit/r.sales).toFixed(2)+'%';
+let q=0;
+function render(){
+ const rows=data[region.value], totals={};
+ for(const k of Object.keys(rows[0])) totals[k]=rows.reduce((sum,r)=>sum+r[k],0);
+ const r=q?rows[q-1]:totals;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===q));
+ const metrics={'Sales':fmt(r.sales),'Profit':fmt(r.profit),'Margin':pct(r),'Orders':fmt(r.orders),'Units':fmt(r.units),'Avg. order value':(r.sales/r.orders).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+ document.getElementById('cards').innerHTML=Object.entries(metrics).map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('');
+ document.getElementById('heading').textContent=region.value+' · Quarterly results';
+ const max=Math.max(...rows.map(x=>Math.abs(x.profit)));
+ const scale=Math.min(79/max,19/Math.abs(Math.min(-1,...rows.map(x=>x.profit))));
+ document.querySelector('tbody').innerHTML=rows.map((x,i)=>{
+  const width=Math.abs(x.profit)*scale, loss=x.profit<0;
+  return '<tr class="'+(q===i+1?'selected':'')+'"><th>Q'+(i+1)+'</th><td>'+fmt(x.sales)+'</td><td class="'+(loss?'loss':'')+'">'+fmt(x.profit)+'</td><td>'+pct(x)+'</td><td><div class="track"><i style="left:'+(loss?20-width:20)+'%;width:'+width+'%;background:'+(loss?'#c85743':'#0b8873')+'"></i></div></td></tr>';
+ }).join('');
+ const values=rows.map(x=>x.profit);
+ document.getElementById('note').textContent='Peak profit came in Q'+(values.indexOf(Math.max(...values))+1)+' at '+fmt(Math.max(...values))+'. The lowest result was Q'+(values.indexOf(Math.min(...values))+1)+' at '+fmt(Math.min(...values))+'.';
+}
+buttons.forEach((b,i)=>b.onclick=()=>{q=i;render()});
+region.onchange=render;render();
+</script></html>
